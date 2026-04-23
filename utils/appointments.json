@@ -1,0 +1,23 @@
+[
+  {
+    "facility": "Tokyo CURA Healthcare Center",
+    "readmission": true,
+    "program": "Medicare",
+    "date": "01/05/2026",
+    "comment": "Routine checkup"
+  },
+  {
+    "facility": "Hongkong CURA Healthcare Center",
+    "readmission": false,
+    "program": "Medicaid",
+    "date": "15/06/2026",
+    "comment": "Follow up visit"
+  },
+  {
+    "facility": "Seoul CURA Healthcare Center",
+    "readmission": true,
+    "program": "None",
+    "date": "10/07/2026",
+    "comment": "Emergency appointment"
+  }
+]
