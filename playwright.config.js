@@ -15,6 +15,12 @@ const bddDir = defineBddConfig({
 /**
  * @see https://playwright.dev/docs/test-configuration
  */
+const isCI = !!process.env.CI || !!process.env.GITHUB_ACTIONS;
+console.log('--- Playwright Config ---');
+console.log(`CI detected: ${isCI}`);
+console.log(`Headless: ${isCI}`);
+console.log('------------------------');
+
 export default defineConfig({
   /* Run tests in files in parallel */
   fullyParallel: true,
@@ -23,7 +29,7 @@ export default defineConfig({
   /* Retry on CI only */
   retries: process.env.CI ? 2 : 0,
   /* Opt out of parallel tests on CI. */
-  workers: 1,
+  workers: isCI ? 1 : undefined,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
   reporter: [
     ['html', { outputFolder: 'reports/html-report', open: 'never' }],
@@ -40,9 +46,9 @@ export default defineConfig({
     trace: 'on-first-retry',
     screenshot: 'only-on-failure',
     video: 'retain-on-failure',
-    headless: false,
+    headless: isCI,
     launchOptions: {
-      slowMo: parseInt(process.env.SLOW_MO || '8000'),
+      slowMo: isCI ? 0 : parseInt(process.env.SLOW_MO || '1000'),
     },
   },
 

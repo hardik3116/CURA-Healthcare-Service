@@ -16,7 +16,7 @@
     "bdd:gen": "bddgen"
   },
   "keywords": [],
-  "author": "",
+  "author": "Hardik PANSNAI",
   "license": "ISC",
   "type": "module",
   "dependencies": {
